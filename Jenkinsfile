@@ -18,7 +18,7 @@ pipeline {
             steps {
                 // Pobranie kodu z repozytorium GitHub
                 git branch: 'main',
-                    url: 'https://github.com/TWOJ_LOGIN/app-java.git'
+                    url: 'https://github.com/PWinczewski/app-java.git'
             }
         }
 
