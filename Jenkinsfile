@@ -9,57 +9,51 @@ pipeline {
 
     environment {
         JAVA_HOME = tool 'java'
-        PATH = "${JAVA_HOME}/bin:${env.PATH}"
+        PATH = "${JAVA_HOME}/bin;${env.PATH}"
     }
 
     stages {
 
         stage('Checkout') {
             steps {
-                // Pobranie kodu z repozytorium GitHub
+                // Pobranie kodu z GitHub
                 git branch: 'main',
-                    url: 'https://github.com/PWinczewski/app-java.git'
+                    url: 'https://github.com/TWOJ_LOGIN/app-java.git'
             }
         }
 
         stage('Compile') {
             steps {
                 // Utworzenie katalogu na skompilowane klasy
-                sh 'mkdir -p build/classes'
+                bat 'if not exist build\\classes mkdir build\\classes'
 
                 // Kompilacja aplikacji Java
-                sh 'javac -d build/classes Main.java'
+                bat 'javac -d build\\classes Main.java'
             }
         }
 
         stage('Prepare Manifest') {
             steps {
-                // Przygotowanie manifestu JAR
-                sh '''
-                    echo "Main-Class: Main" > build/classes/MANIFEST.MF
-                    echo "" >> build/classes/MANIFEST.MF
-                '''
+                // Utworzenie pliku manifestu
+                bat 'echo Main-Class: Main> build\\classes\\MANIFEST.MF'
+                bat 'echo.>> build\\classes\\MANIFEST.MF'
             }
         }
 
         stage('Package') {
             steps {
                 // Utworzenie katalogu na plik JAR
-                sh 'mkdir -p build/jar'
+                bat 'if not exist build\\jar mkdir build\\jar'
 
-                // Pakowanie aplikacji do pliku JAR
-                sh '''
-                    jar cfm build/jar/MyApplication.jar \
-                    build/classes/MANIFEST.MF \
-                    -C build/classes .
-                '''
+                // Pakowanie aplikacji do JAR
+                bat 'jar cfm build\\jar\\MyApplication.jar build\\classes\\MANIFEST.MF -C build\\classes .'
             }
         }
 
         stage('Run') {
             steps {
-                // Uruchomienie aplikacji Java
-                sh 'java -jar build/jar/MyApplication.jar'
+                // Uruchomienie aplikacji
+                bat 'java -jar build\\jar\\MyApplication.jar'
             }
         }
     }
