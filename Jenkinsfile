@@ -4,11 +4,11 @@ pipeline {
 
     tools {
         // JDK skonfigurowane w Jenkinsie
-        jdk 'Java 21'
+        jdk 'java'
     }
 
     environment {
-        JAVA_HOME = tool 'Java 21'
+        JAVA_HOME = tool 'java'
         PATH = "${JAVA_HOME}/bin:${env.PATH}"
     }
 
